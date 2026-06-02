@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pineapple Co - Gestao de TI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/pineapple-co-logo.png">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./assets/pineapple-co-logo.png" alt="Pineapple Co" class="brand-logo">
+
+      <div>
+        <strong>Pineapple Co</strong>
+        <span>Gestao de Infraestrutura de TI</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <button type="button" class="nav-button active" data-screen-target="dashboard">Dashboard</button>
+      <button type="button" class="nav-button" data-screen-target="equipamentos">Equipamentos</button>
+      <button type="button" class="nav-button" data-screen-target="servidores">Servidores</button>
+      <button type="button" class="nav-button" data-screen-target="usuarios">Usuarios</button>
+      <button type="button" class="nav-button" data-screen-target="chamados">Chamados</button>
+      <button type="button" class="nav-button" data-screen-target="topologia">Topologia</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section id="tela-dashboard" class="app-screen">
+      <section class="screen-heading">
+        <div>
+          <p class="screen-kicker">Pineapple Co</p>
+          <h1>Dashboard</h1>
+        </div>
+        <button type="button" id="btnRecarregarDashboard" class="btn btn-light">Atualizar</button>
+      </section>
+
+      <section class="metric-grid" aria-label="Indicadores gerais">
+        <article class="metric-card">
+          <span>Equipamentos</span>
+          <strong id="dashboardEquipamentos">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Servidores</span>
+          <strong id="dashboardServidores">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Chamados</span>
+          <strong id="dashboardChamados">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Usuarios</span>
+          <strong id="dashboardUsuarios">0</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-band">
+        <div>
+          <h2>Arquitetura tecnologica</h2>
+          <p>LAN hierarquica com Switch Master, servidores centrais e integracao WAN com a filial SP.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-screen-target="topologia">Ver topologia</button>
+      </section>
+    </section>
+
+    <section id="tela-equipamentos" class="app-screen" hidden>
+      <section class="screen-heading">
+        <div>
+          <p class="screen-kicker">Inventario</p>
+          <h1>Equipamentos</h1>
+        </div>
+      </section>
+
+      <section class="content-grid" aria-label="Cadastro e listagem de equipamentos">
+        <form id="equipamentoForm" class="form-panel" autocomplete="off">
+          <div class="section-title">
+            <h2 id="equipamentoFormTitle">Novo equipamento</h2>
+            <p id="equipamentoFormHint"></p>
+          </div>
+
+          <input type="hidden" id="equipamentoId">
+
+          <div class="field-group">
+            <label for="equipamentoNome">Nome</label>
+            <input id="equipamentoNome" name="equipamentoNome" type="text" placeholder="Ex: Switch Master"
+              maxlength="120" required>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="equipamentoTipo">Tipo</label>
+              <input id="equipamentoTipo" name="equipamentoTipo" type="text" placeholder="Ex: Switch Core"
+                maxlength="80" required>
+            </div>
+
+            <div class="field-group">
+              <label for="equipamentoIp">IP</label>
+              <input id="equipamentoIp" name="equipamentoIp" type="text" placeholder="192.168.0.2" maxlength="45"
+                required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="equipamentoStatus">Status</label>
+            <select id="equipamentoStatus" name="equipamentoStatus" required>
+              <option value="">Selecione</option>
+              <option value="Ativo">Ativo</option>
+              <option value="Em Manutencao">Em Manutencao</option>
+              <option value="Inativo">Inativo</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btnSalvarEquipamento" class="btn btn-primary">Salvar</button>
+            <button type="button" id="btnLimparEquipamento" class="btn btn-secondary">Limpar</button>
+          </div>
+        </form>
+
+        <section class="table-panel">
+          <div class="table-header">
+            <div class="section-title">
+              <h2>Equipamentos cadastrados</h2>
+              <p id="equipamentoContador">Carregando...</p>
+            </div>
+            <button type="button" id="btnRecarregarEquipamentos" class="btn btn-light">Atualizar</button>
+          </div>
+
+          <div id="equipamentoAlerta" class="alert" role="status" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Tipo</th>
+                  <th>IP</th>
+                  <th>Status</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="equipamentosTabela">
+                <tr>
+                  <td colspan="6" class="empty">Carregando...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="tela-servidores" class="app-screen" hidden>
+      <section class="screen-heading">
+        <div>
+          <p class="screen-kicker">Datacenter</p>
+          <h1>Servidores</h1>
+        </div>
+      </section>
+
+      <section class="content-grid" aria-label="Cadastro e listagem de servidores">
+        <form id="servidorForm" class="form-panel" autocomplete="off">
+          <div class="section-title">
+            <h2 id="servidorFormTitle">Novo servidor</h2>
+            <p id="servidorFormHint"></p>
+          </div>
+
+          <input type="hidden" id="servidorId">
+
+          <div class="field-group">
+            <label for="servidorNome">Nome</label>
+            <input id="servidorNome" name="servidorNome" type="text" placeholder="Ex: Servidor ERP" maxlength="120"
+              required>
+          </div>
+
+          <div class="field-group">
+            <label for="servidorFuncao">Funcao</label>
+            <input id="servidorFuncao" name="servidorFuncao" type="text" placeholder="Ex: Sistemas internos"
+              maxlength="120" required>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="servidorSistema">Sistema operacional</label>
+              <input id="servidorSistema" name="servidorSistema" type="text" placeholder="Ex: Ubuntu Server 24.04 LTS"
+                maxlength="120" required>
+            </div>
+
+            <div class="field-group">
+              <label for="servidorIp">IP</label>
+              <input id="servidorIp" name="servidorIp" type="text" placeholder="192.168.0.10" maxlength="45" required>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btnSalvarServidor" class="btn btn-primary">Salvar</button>
+            <button type="button" id="btnLimparServidor" class="btn btn-secondary">Limpar</button>
+          </div>
+        </form>
+
+        <section class="table-panel">
+          <div class="table-header">
+            <div class="section-title">
+              <h2>Servidores cadastrados</h2>
+              <p id="servidorContador">Carregando...</p>
+            </div>
+            <button type="button" id="btnRecarregarServidores" class="btn btn-light">Atualizar</button>
+          </div>
+
+          <div id="servidorAlerta" class="alert" role="status" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Funcao</th>
+                  <th>Sistema</th>
+                  <th>IP</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="servidoresTabela">
+                <tr>
+                  <td colspan="6" class="empty">Carregando...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="tela-usuarios" class="app-screen" hidden>
+      <section class="screen-heading">
+        <div>
+          <p class="screen-kicker">Colaboradores</p>
+          <h1>Usuarios</h1>
+        </div>
+      </section>
+
+      <section class="content-grid" aria-label="Cadastro e listagem de usuarios">
+        <form id="usuarioForm" class="form-panel" autocomplete="off">
+          <div class="section-title">
+            <h2 id="usuarioFormTitle">Novo usuario</h2>
+            <p id="usuarioFormHint"></p>
+          </div>
+
+          <input type="hidden" id="usuarioId">
+
+          <div class="field-group">
+            <label for="usuarioNome">Nome</label>
+            <input id="usuarioNome" name="usuarioNome" type="text" placeholder="Ex: Bruno Tecnologia" maxlength="120"
+              required>
+          </div>
+
+          <div class="field-group">
+            <label for="usuarioEmail">Email</label>
+            <input id="usuarioEmail" name="usuarioEmail" type="email" placeholder="nome@pineapple.local" maxlength="120"
+              required>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="usuarioCargo">Cargo</label>
+              <input id="usuarioCargo" name="usuarioCargo" type="text" placeholder="Ex: Analista de Infraestrutura"
+                maxlength="80" required>
+            </div>
+
+            <div class="field-group">
+              <label for="usuarioDepartamento">Departamento</label>
+              <input id="usuarioDepartamento" name="usuarioDepartamento" type="text"
+                placeholder="Ex: Tecnologia da Informacao" maxlength="80" required>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btnSalvarUsuario" class="btn btn-primary">Salvar</button>
+            <button type="button" id="btnLimparUsuario" class="btn btn-secondary">Limpar</button>
+          </div>
+        </form>
+
+        <section class="table-panel">
+          <div class="table-header">
+            <div class="section-title">
+              <h2>Usuarios cadastrados</h2>
+              <p id="usuarioContador">Carregando...</p>
+            </div>
+            <button type="button" id="btnRecarregarUsuarios" class="btn btn-light">Atualizar</button>
+          </div>
+
+          <div id="usuarioAlerta" class="alert" role="status" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Cargo</th>
+                  <th>Departamento</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="usuariosTabela">
+                <tr>
+                  <td colspan="6" class="empty">Carregando...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="tela-chamados" class="app-screen" hidden>
+      <section class="screen-heading">
+        <div>
+          <p class="screen-kicker">Suporte</p>
+          <h1>Chamados</h1>
+        </div>
+      </section>
+
+      <section class="content-grid" aria-label="Cadastro e listagem de chamados">
+        <form id="chamadoForm" class="form-panel" autocomplete="off">
+          <div class="section-title">
+            <h2 id="chamadoFormTitle">Novo chamado</h2>
+            <p id="chamadoFormHint"></p>
+          </div>
+
+          <input type="hidden" id="chamadoId">
+
+          <div class="field-group">
+            <label for="chamadoTitulo">Titulo</label>
+            <input id="chamadoTitulo" name="chamadoTitulo" type="text"
+              placeholder="Ex: Validar conectividade da filial SP" maxlength="120" required>
+          </div>
+
+          <div class="field-group">
+            <label for="chamadoDescricao">Descricao</label>
+            <textarea id="chamadoDescricao" name="chamadoDescricao" placeholder="Resumo do atendimento" maxlength="600"
+              required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="chamadoStatus">Status</label>
+              <select id="chamadoStatus" name="chamadoStatus" required>
+                <option value="">Selecione</option>
+                <option value="Aberto">Aberto</option>
+                <option value="Em Atendimento">Em Atendimento</option>
+                <option value="Resolvido">Resolvido</option>
+                <option value="Fechado">Fechado</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="chamadoData">Data de abertura</label>
+              <input id="chamadoData" name="chamadoData" type="date" required>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btnSalvarChamado" class="btn btn-primary">Salvar</button>
+            <button type="button" id="btnLimparChamado" class="btn btn-secondary">Limpar</button>
+          </div>
+        </form>
+
+        <section class="table-panel">
+          <div class="table-header">
+            <div class="section-title">
+              <h2>Chamados cadastrados</h2>
+              <p id="chamadoContador">Carregando...</p>
+            </div>
+            <button type="button" id="btnRecarregarChamados" class="btn btn-light">Atualizar</button>
+          </div>
+
+          <div id="chamadoAlerta" class="alert" role="status" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Titulo</th>
+                  <th>Descricao</th>
+                  <th>Status</th>
+                  <th>Abertura</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="chamadosTabela">
+                <tr>
+                  <td colspan="6" class="empty">Carregando...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="tela-topologia" class="app-screen" hidden>
+      <section class="screen-heading">
+        <div>
+          <p class="screen-kicker">Rede corporativa</p>
+          <h1>Topologia da Rede</h1>
+        </div>
+      </section>
+
+      <section class="topology-layout" aria-label="Topologia visual da rede">
+        <div class="topology-flow">
+          <div class="topology-level single">
+            <article class="topology-node internet">Internet</article>
+          </div>
+          <div class="topology-arrow" aria-hidden="true"></div>
+          <div class="topology-level single">
+            <article class="topology-node router">Cisco ISR 4331</article>
+          </div>
+          <div class="topology-arrow" aria-hidden="true"></div>
+          <div class="topology-level single">
+            <article class="topology-node core">Switch Master</article>
+          </div>
+          <div class="topology-arrow" aria-hidden="true"></div>
+          <div class="topology-level branches">
+            <article class="topology-node">Administracao Terreo</article>
+            <article class="topology-node">Administracao 1o Andar</article>
+            <article class="topology-node">Fabrica de Software Terreo</article>
+            <article class="topology-node">Fabrica de Software 1o Andar</article>
+            <article class="topology-node">Filial SP</article>
+          </div>
+        </div>
+
+        <aside class="topology-summary">
+          <h2>Servidores centrais</h2>
+          <ul>
+            <li>Servidor ERP</li>
+            <li>Servidor Banco de Dados</li>
+            <li>Servidor Web</li>
+            <li>Servidor Administracao de Rede</li>
+          </ul>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
