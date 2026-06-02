@@ -1,223 +1,157 @@
-# Pineapple Co - Gestao de Infraestrutura de TI
+# Pineapple Co - Gestão de Infraestrutura de TI
 
-Prototipo academico web para gerenciamento simples da arquitetura tecnologica da Pineapple Co.
+Sistema web para gerenciamento de ativos e infraestrutura de tecnologia da informação.
 
-O sistema foi adaptado a partir de uma base CRUD existente em Node.js, Express, MySQL, HTML, CSS e JavaScript puro. A proposta e manter a arquitetura MVC original e transformar os modulos da pizzaria em um prototipo navegavel de gestao de TI.
+A aplicação permite o controle de usuários, equipamentos, servidores e chamados técnicos, além da visualização da topologia da rede corporativa por meio de uma interface simples e intuitiva.
 
 ## Funcionalidades
 
-- Dashboard com contadores de equipamentos, servidores, chamados e usuarios.
-- CRUD de equipamentos.
-- CRUD de servidores.
-- CRUD de usuarios.
-- CRUD de chamados.
-- Pagina estatica com a topologia geral da rede.
+* Dashboard com indicadores operacionais
+* Gestão de usuários
+* Gestão de equipamentos
+* Gestão de servidores
+* Gestão de chamados técnicos
+* Visualização da topologia da rede
+* Operações completas de CRUD (Create, Read, Update e Delete)
 
-## Stack
+## Tecnologias Utilizadas
 
-- Node.js
-- Express
-- MySQL
-- HTML
-- CSS
-- JavaScript
+### Backend
 
-Nao utiliza Docker, servicos em nuvem, autenticacao avancada ou dependencias alem das ja usadas no projeto original.
+* Node.js
+* Express.js
+* MySQL
+* mysql2
 
-## Estrutura
+### Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+
+## Estrutura do Projeto
 
 ```text
-backend/
-  controllers/
-  models/
-  routes/
-  db.js
-  server.js
-
-frontend/
-  index.html
-  script.js
-  style.css
-
-database.sql
-database/database.sql
+pineapple-co-gestao-ti/
+│
+├── backend/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── db.js
+│
+├── frontend/
+│   ├── assets/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── database/
+│   └── database.sql
+│
+└── README.md
 ```
 
-## Banco de dados
+## Banco de Dados
 
-O script `database.sql` cria o banco `pineapple_co`, as tabelas necessarias e dados de demonstracao.
-
-Tabelas:
-
-- `usuarios`
-- `equipamentos`
-- `servidores`
-- `chamados`
-
-Campos principais:
+O sistema utiliza o banco de dados:
 
 ```sql
-usuarios (
-  id,
-  nome,
-  email,
-  cargo,
-  departamento
-)
-
-equipamentos (
-  id,
-  nome,
-  tipo,
-  ip,
-  status
-)
-
-servidores (
-  id,
-  nome,
-  funcao,
-  sistema_operacional,
-  ip
-)
-
-chamados (
-  id,
-  titulo,
-  descricao,
-  status,
-  data_abertura
-)
+pineapple_co
 ```
 
-Status de chamados:
+Principais entidades:
 
-- Aberto
-- Em Atendimento
-- Resolvido
-- Fechado
+* Usuários
+* Equipamentos
+* Servidores
+* Chamados
 
-Status de equipamentos:
+## Instalação
 
-- Ativo
-- Em Manutencao
-- Inativo
-
-## Dados de demonstracao
-
-O script inclui exemplos coerentes com o projeto da Pineapple Co:
-
-- Switch Master
-- Cisco ISR 4331
-- Servidor ERP
-- Servidor Banco de Dados
-- Servidor Web
-- Servidor Administracao de Rede
-- Computadores de RH e TI
-- Usuarios de RH, TI, Administracao e Engenharia
-- Chamados de conectividade, inventario e servidores
-
-## Configuracao
-
-No backend, crie ou ajuste o arquivo `backend/.env` com os dados locais do MySQL:
-
-```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=sua_senha_mysql
-DB_NAME=pineapple_co
-PORT=3000
-```
-
-O arquivo `.env` e ignorado pelo `.gitignore`.
-
-## Como executar
-
-1. Importe o banco no MySQL:
+### 1. Clonar o repositório
 
 ```bash
-mysql -u root -p < database.sql
+git clone https://github.com/Gaab-R/pineapple-co-gestao-ti.git
 ```
 
-2. Instale as dependencias do backend:
+### 2. Acessar o projeto
+
+```bash
+cd pineapple-co-gestao-ti
+```
+
+### 3. Instalar dependências
 
 ```bash
 cd backend
 npm install
 ```
 
-3. Inicie o servidor:
+### 4. Criar o banco de dados
+
+```sql
+CREATE DATABASE pineapple_co;
+```
+
+Execute o script localizado em:
+
+```text
+database/database.sql
+```
+
+### 5. Configurar as variáveis de ambiente
+
+Crie um arquivo `.env` dentro da pasta `backend`:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=sua_senha
+DB_NAME=pineapple_co
+DB_PORT=3306
+PORT=3000
+```
+
+### 6. Iniciar o servidor
 
 ```bash
 npm start
 ```
 
-4. Acesse no navegador:
+### 7. Acessar a aplicação
 
 ```text
 http://localhost:3000
 ```
 
-## Rotas da API
+## Módulos
 
-```text
-GET    /api/health
-GET    /api/dashboard
+### Dashboard
 
-GET    /api/usuarios
-GET    /api/usuarios/:id
-POST   /api/usuarios
-PUT    /api/usuarios/:id
-DELETE /api/usuarios/:id
+Exibe indicadores gerais do ambiente.
 
-GET    /api/equipamentos
-GET    /api/equipamentos/:id
-POST   /api/equipamentos
-PUT    /api/equipamentos/:id
-DELETE /api/equipamentos/:id
+### Usuários
 
-GET    /api/servidores
-GET    /api/servidores/:id
-POST   /api/servidores
-PUT    /api/servidores/:id
-DELETE /api/servidores/:id
+Gerenciamento de usuários e departamentos.
 
-GET    /api/chamados
-GET    /api/chamados/:id
-POST   /api/chamados
-PUT    /api/chamados/:id
-DELETE /api/chamados/:id
-```
+### Equipamentos
 
-## O que foi reaproveitado
+Controle de dispositivos e ativos de infraestrutura.
 
-- Estrutura MVC do backend.
-- Express como servidor principal.
-- Conexao MySQL com `mysql2/promise`.
-- CRUDs de listagem, cadastro, edicao e remocao.
-- Frontend em pagina unica com navegacao por secoes.
-- Formularios, tabelas, alertas e botoes de acao.
+### Servidores
 
-## O que foi adaptado
+Gerenciamento de servidores e seus respectivos serviços.
 
-- Clientes viraram usuarios.
-- Produtos viraram equipamentos.
-- Funcionarios/cargos viraram servidores.
-- Pedidos viraram chamados.
-- Tela inicial virou dashboard.
-- Identidade visual foi alterada para Pineapple Co.
-- Banco de dados foi substituido por tabelas do dominio de infraestrutura de TI.
+### Chamados
 
-## O que foi removido
+Registro e acompanhamento de solicitações e incidentes técnicos.
 
-- Modulo de pagamentos.
-- Referencias visuais e textuais da pizzaria.
-- Assets e fontes tematicas de pizza.
-- Migracoes antigas que nao fazem parte do escopo da Pineapple Co.
+### Topologia
 
-## O que foi criado
+Visualização simplificada da arquitetura da rede corporativa.
 
-- Endpoint de dashboard.
-- Pagina de topologia da rede.
-- Script SQL completo com dados de demonstracao.
-- Configuracao local por variaveis de ambiente.
+## Licença
+
+Projeto disponibilizado para fins de estudo, demonstração e desenvolvimento de software.
